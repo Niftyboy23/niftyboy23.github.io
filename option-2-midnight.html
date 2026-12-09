@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tage Rex | Project Portfolio</title>
+<meta name="description" content="Project portfolio of Tage Rex, a BYU Actuarial Science student.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #151a21;
+    --surface: #1d242d;
+    --line: #2c3541;
+    --text: #dfe3e8;
+    --muted: #97a1ae;
+    --accent: #e8b86b;
+    --font: "Courier Prime", "Courier New", Courier, monospace;
+    --nav-h: 64px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* Navigation */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    height: var(--nav-h);
+    background: rgba(21, 26, 33, .92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 960px; height: 100%; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { font-weight: 700; text-decoration: none; letter-spacing: .02em; }
+  .menu { display: flex; align-items: center; gap: 8px; list-style: none; }
+  .menu > li { position: relative; }
+  .menu a, .menu button.tab {
+    display: block; padding: 8px 14px; border-radius: 6px;
+    color: var(--muted); text-decoration: none;
+    font: inherit; background: none; border: 0; cursor: pointer;
+    transition: color .15s, background .15s;
+  }
+  .menu a:hover, .menu button.tab:hover,
+  .menu a[aria-current="page"], .has-drop.open > button.tab { color: var(--text); background: var(--surface); }
+  .caret { display: inline-block; margin-left: 6px; width: 7px; height: 7px;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: translateY(-3px) rotate(45deg); transition: transform .2s; }
+  .has-drop.open .caret { transform: translateY(0) rotate(225deg); }
+
+  .drop {
+    position: absolute; top: calc(100% + 6px); left: 0; min-width: 270px;
+    list-style: none; padding: 6px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity .15s, transform .15s, visibility .15s;
+  }
+  /* Bridge the gap so hover is not lost between tab and list */
+  .has-drop::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 8px; }
+  .has-drop.open .drop { opacity: 1; visibility: visible; transform: none; }
+  @media (hover: hover) and (min-width: 721px) {
+    .has-drop:hover .drop { opacity: 1; visibility: visible; transform: none; }
+    .has-drop:hover > button.tab { color: var(--text); background: var(--surface); }
+  }
+  .drop a { color: var(--text); padding: 10px 12px; }
+  .drop a:hover { background: var(--bg); color: var(--accent); }
+  .drop small { display: block; color: var(--muted); font-size: .85rem; line-height: 1.4; }
+
+  .burger { display: none; background: none; border: 1px solid var(--line); color: var(--text);
+    border-radius: 6px; padding: 8px 12px; font: inherit; cursor: pointer; }
+
+  /* Hero */
+  main { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  .hero { padding: clamp(72px, 14vh, 140px) 0 clamp(64px, 12vh, 112px); }
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.15; font-weight: 700;
+    max-width: 18ch; min-height: 3.5em;
+  }
+  .cursor { display: inline-block; width: .55ch; height: 1em; margin-left: 2px;
+    background: var(--accent); vertical-align: -0.12em; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero p { max-width: 60ch; color: var(--muted); margin-top: 28px; }
+  .hero p strong { color: var(--text); font-weight: 700; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+  .btn { padding: 12px 22px; border-radius: 6px; text-decoration: none; border: 1px solid var(--line);
+    transition: border-color .15s, background .15s, color .15s; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #1a1405; font-weight: 700; }
+  .btn.primary:hover { background: #f0c887; }
+  .btn:not(.primary):hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Sections */
+  section.block { padding: 72px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.5rem; margin-bottom: 28px; }
+  .projects { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .project { display: block; padding: 22px; text-decoration: none; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 10px; transition: border-color .15s; }
+  .project:hover { border-color: var(--accent); }
+  .project h3 { font-size: 1.1rem; margin-bottom: 8px; }
+  .project p { color: var(--muted); font-size: .95rem; line-height: 1.55; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); background: var(--surface); }
+  .foot { max-width: 960px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap;
+    gap: 20px; align-items: center; justify-content: space-between; }
+  .foot ul { display: flex; gap: 12px; list-style: none; flex-wrap: wrap; }
+  .foot a { display: inline-block; padding: 10px 18px; border: 1px solid var(--line); border-radius: 6px;
+    text-decoration: none; transition: border-color .15s, color .15s; }
+  .foot a:hover { border-color: var(--accent); color: var(--accent); }
+  .foot span { color: var(--muted); font-size: .9rem; }
+
+  /* Mobile */
+  @media (max-width: 720px) {
+    .burger { display: block; }
+    .menu {
+      position: absolute; top: var(--nav-h); left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: var(--bg); border-bottom: 1px solid var(--line);
+      padding: 8px 16px 16px; display: none;
+    }
+    .menu.open { display: flex; }
+    .menu a, .menu button.tab { width: 100%; text-align: left; padding: 14px; }
+    .drop { position: static; min-width: 0; box-shadow: none; border: 0; background: transparent;
+      padding: 0 0 0 14px; opacity: 1; visibility: visible; transform: none;
+      display: none; }
+    .has-drop.open .drop { display: block; }
+    .has-drop::after { display: none; }
+    .hero h1 { min-height: 5em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+    .cursor { animation: none; }
+  }
+
+  /* Option 2: Midnight */
+  :root { --bg:#0e1525; --surface:#16203a; --line:#263252; --text:#e3e9f5; --muted:#8d9bb8; --accent:#6fd3e8;
+    --font:"IBM Plex Mono","Courier New",monospace; }
+  .nav { background: rgba(14,21,37,.92); }
+  .menu a, .menu button.tab { border-radius: 0; }
+  .menu a:hover, .menu button.tab:hover, .menu a[aria-current="page"],
+  .has-drop.open > button.tab, .has-drop:hover > button.tab { background: none; color: var(--text); box-shadow: inset 0 -2px var(--accent); }
+  .drop a:hover { box-shadow: none; }
+  .hero h1::before { content: "> "; color: var(--accent); }
+  .btn, .drop, .skills li { border-radius: 2px; }
+  .btn.primary:hover { background: #9be3f2; }
+  .project { border-radius: 2px; border-left: 3px solid var(--accent); }
+  .nav-right { display: flex; align-items: center; gap: 8px; }
+  .hero h1 { max-width: none; min-height: 1.2em; }
+  @media (max-width: 720px) { .hero h1 { min-height: 2.4em; } }
+
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <nav class="nav-inner" aria-label="Main">
+    <a class="brand" href="#home">tage.rex</a>
+    <div class="nav-right">
+    <ul class="menu" id="menu">
+      <li><a href="#home" aria-current="page">Home</a></li>
+      <li class="has-drop" id="projects-item">
+        <button class="tab" id="projects-btn" aria-expanded="false" aria-haspopup="true" aria-controls="projects-list">
+          Projects<span class="caret" aria-hidden="true"></span>
+        </button>
+        <ul class="drop" id="projects-list">
+          <li><a href="projects/project-one.html">Project one<small>Short description</small></a></li>
+          <li><a href="projects/project-two.html">Project two<small>Short description</small></a></li>
+          <li><a href="projects/project-three.html">Project three<small>Short description</small></a></li>
+          <li><a href="#projects">All projects</a></li>
+        </ul>
+      </li>
+    </ul>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </nav>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <h1 id="headline" aria-label="Project Portfolio"><span id="typed">Project Portfolio</span><span class="cursor" aria-hidden="true"></span></h1>
+    <p>Hi, I am Tage Rex, a BYU student of Actuarial Science. Here are a few things I have been working on.</p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="https://www.linkedin.com/in/gregory-rex-317435437/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <a class="project" href="projects/project-one.html">
+        <h3>Project one</h3>
+        <p>One or two sentences on the problem, your approach and the result. List the tools used.</p>
+      </a>
+      <a class="project" href="projects/project-two.html">
+        <h3>Project two</h3>
+        <p>One or two sentences on the problem, your approach and the result. List the tools used.</p>
+      </a>
+      <a class="project" href="projects/project-three.html">
+        <h3>Project three</h3>
+        <p>One or two sentences on the problem, your approach and the result. List the tools used.</p>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="foot">
+    <div>
+      <p>Let's talk about your data.</p>
+      <span>&copy; 2026 Tage Rex</span>
+    </div>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/gregory-rex-317435437/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // Dropdown + mobile menu
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  var item = document.getElementById('projects-item');
+  var btn = document.getElementById('projects-btn');
+
+  function setDrop(open) {
+    item.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setDrop(!item.classList.contains('open'));
+  });
+  burger.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+    if (!open) setDrop(false);
+  });
+  document.addEventListener('click', function (e) {
+    if (!item.contains(e.target)) setDrop(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { setDrop(false); btn.focus(); }
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) {
+      setDrop(false);
+      menu.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Typewriter headline (skipped when reduced motion is on)
+  var typed = document.getElementById('typed');
+  var full = typed.textContent;
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    typed.textContent = '';
+    var i = 0;
+    (function type() {
+      typed.textContent = full.slice(0, ++i);
+      if (i < full.length) setTimeout(type, 45);
+    })();
+  }
+</script>
+</body>
+</html>
